@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Student Task Manager</title>
+    <link rel="stylesheet" href="../css/dashboard.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Student Task Manager</h1>
+
+      <a href="login.html">
+        <button id="logout-btn">Logout</button>
+      </a>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <h2>Welcome Back</h2>
+        <p>Stay organized and keep learning</p>
+      </section>
+
+      <section class="add-task">
+        <input type="text" id="task-input" placeholder="Enter a new task..." />
+        <button id="add-task-btn">Add Task</button>
+      </section>
+      <span id="total-tasks">0</span>
+      <span id="completed-tasks">0</span>
+      <span id="pending-tasks">0</span>
+
+      <section class="tasks">
+        <h3>Your Task</h3>
+        <input type="text" id="search-bar" placeholder="Search tasks..." />
+
+        <button id="all-btn">All</button>
+        <button id="completed-btn">Completed</button>
+        <button id="pending-btn">Pending</button>
+        <ul id="task-list">
+          <!-- Tasks will appear here using javascript-->
+        </ul>
+      </section>
+    </main>
+
+    <script type="module" src="../js/dashboard/app.js"></script>
+  </body>
+</html>

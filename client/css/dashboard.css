@@ -1,0 +1,168 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fc;
+    color: #333;
+}
+
+header {
+    background: #2563eb;
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#logout-btn {
+    background: white;
+    color: #2563eb;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#logout-btn:hover {
+    background: #e5e7eb;
+}
+
+main {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome h2 {
+    margin-bottom: 10px;
+}
+
+.add-task {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+#task-input {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#add-task-btn {
+    padding: 14px 22px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#add-task-btn:hover {
+    background: #1d4ed8;
+}
+
+#total-tasks, #completed-tasks, #pending-tasks {
+    color: white;
+    background: #2563eb;
+    padding: 5px;
+    border-radius: 8px;
+}
+
+#completed-tasks {
+    background: green;
+}
+
+#pending-tasks {
+    background: rgb(219, 0, 0);
+}
+
+
+.update-input {
+    padding: 5px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+.tasks h3 {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+#tasks h3 {
+    margin-bottom: 20px;
+}
+
+#search-bar {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#all-btn, #completed-btn, #pending-btn {
+    padding: 14px;
+    border: 1px solid #ccc;
+    background: #2563eb;
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+}
+.edit-input {
+    padding: 8px;
+    font-size: 16px;
+}
+
+
+
+#task-list {
+    list-style: none;
+    max-height: 400px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 10px 0;
+    margin: 0;
+}
+
+#task-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+#task-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 5px;
+}
+
+#task-list::-webkit-scrollbar-thumb {
+    background: #1d4ed8;
+    border-radius: 5px;
+}
+
+
+
+#task-list li {
+    background: white;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border-left: 5px solid #2563eb;
+    display: flex;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: gray
+}
