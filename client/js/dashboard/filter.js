@@ -2,8 +2,8 @@ import { getTasks, setTasks } from './tasks.js';
 
 let currentFilter = 'all';
 
-export function filterTasks(filterType) {
-    const tasks = getTasks();
+export async function filterTasks(filterType) {
+    const tasks = await getTasks();
     let filtered = [];
     
     switch(filterType) {

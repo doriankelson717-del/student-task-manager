@@ -1,7 +1,7 @@
 import { getTasks } from './tasks.js';
 
-export function searchTasks(query) {
-    const tasks = getTasks();
+export async function searchTasks(query) {
+    const tasks = await getTasks();
     
     if (!query || query.trim() === '') {
         return tasks;

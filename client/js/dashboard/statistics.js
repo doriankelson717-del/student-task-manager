@@ -1,7 +1,7 @@
 import { getTasks } from './tasks.js';
 
-export function updateStatistics() {
-    const tasks = getTasks();
+export async function updateStatistics() {
+    const tasks = await getTasks();
     
     const totalCount = tasks.length;
     const completedCount = tasks.filter(task => task.completed).length;

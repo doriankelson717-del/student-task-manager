@@ -12,8 +12,8 @@ const completedBtn = document.getElementById('completed-btn');
 const pendingBtn = document.getElementById('pending-btn');
 
 // Render Tasks
-function renderTasks(tasksToRender = null) {
-    const tasks = tasksToRender || getTasks();
+async function renderTasks(tasksToRender = null) {
+    const tasks = tasksToRender || await getTasks();
     taskList.innerHTML = '';
     
     if (tasks.length === 0) {
@@ -22,30 +22,33 @@ function renderTasks(tasksToRender = null) {
     }
     
     tasks.forEach((task) => {
-        const HTML = `
-        <li data-id="${task.id}">
-            <div id="task-fill">
-                <div>
-                    <input class="checkbox" type="checkbox" ${task.completed ? "checked" : ""}>
-                    <span  class="${task.completed ? 'completed' : ''}">${task.title}</span>
-                </div>
-                <div style="margin-top: 18px;">
-                    <span style="cursor: pointer; color: white; background-color: rgb(25, 0, 255); padding: 3px 5px; border-radius: 6px" class="edit-btn">Edit</span>
-                    <span style="cursor: pointer; color: red; background-color: rgba(255, 0, 0, 0.26); padding: 3px 5px; border-radius: 6px" class="delete-btn">X</span>
-                </div>
-            </div>
-        </li>`;
+        const HTML = 
+        `<li data-id="${task.id}" style="background: #fffef0; padding: 18px; margin-bottom: 16px; border-radius: 18px; border: 2px solid #ffe082; border-left: 8px solid #4db6ac; display: flex; box-shadow: 0 4px 0 #bcaaa4; font-family: sans-serif; align-items: center; justify-content: space-between;">
+    <div id="task-fill" style="display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 15px; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 12px; min-width: 150px; flex: 1;">
+            <input class="checkbox" type="checkbox" ${task.completed ? "checked" : ""} style="width: 22px; height: 22px; cursor: pointer; accent-color: #4db6ac; border-radius: 6px;">
+            <span class="${task.completed ? 'completed' : ''}" style="${task.completed ? 'text-decoration: line-through; color: #b0bec5; opacity: 0.7;' : 'color: #5d4037; font-weight: 500; font-size: 16px;'}">${task.title}</span>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+            <span class="edit-btn" style="cursor: pointer; color: white; background-color: #ffb74d; padding: 6px 14px; border-radius: 12px; font-weight: bold; font-size: 14px; border: 2px solid #e65100; box-shadow: 0 3px 0 #e65100; display: inline-block;">Edit</span>
+            <span class="delete-btn" style="cursor: pointer; color: white; background-color: #e57373; padding: 6px 12px; border-radius: 12px; font-weight: bold; font-size: 14px; border: 2px solid #c62828; box-shadow: 0 3px 0 #c62828; display: inline-block;">X</span>
+        </div>
+    </div>
+</li>
+`;
         taskList.innerHTML += HTML;
     });
     
-    updateStatistics();
+    await updateStatistics();
 }
 
-taskList.addEventListener('change', function(e) {
+renderTasks();
+
+taskList.addEventListener('change', async function(e) {
     if (e.target.classList.contains('checkbox')) {
         const li = e.target.closest('li');
         const taskId = parseInt(li.dataset.id);
-        const task = toggleTaskCompletion(taskId);
+        const task = await toggleTaskCompletion(taskId);
         
         if (task) {
             const span = li.querySelector('span');
@@ -54,26 +57,29 @@ taskList.addEventListener('change', function(e) {
             } else {
                 span.classList.remove('completed');
             }
-            updateStatistics();
+            await updateStatistics();
         }
     }
 });
 
-taskList.addEventListener('click', function(e) {
+taskList.addEventListener('click', async function(e) {
     // Delete task
     if (e.target.classList.contains('delete-btn')) {
         const li = e.target.closest('li');
         const taskId = parseInt(li.dataset.id);
-        deleteTask(taskId);
-        renderTasks();
-        updateStatistics();
+
+        await deleteTask(taskId);
+        await renderTasks();
+
+        await updateStatistics();
     }
     
     // Edit task
     if (e.target.classList.contains('edit-btn')) {
         const li = e.target.closest('li');
         const taskId = parseInt(li.dataset.id);
-        const task = getTasks().find(t => t.id === taskId);
+        const tasks = await getTasks()
+        const task = tasks.find(t => t.id === taskId);
         const span = li.querySelector('span');
         
         const input = document.createElement('input');
@@ -87,15 +93,15 @@ taskList.addEventListener('click', function(e) {
         input.className = 'edit-input';
         
         
-        const saveEdit = () => {
+        const saveEdit = async () => {
             const newText = input.value.trim();
             if (newText) {
-                editTask(taskId, newText);
+                await editTask(taskId, newText);
                 const newSpan = document.createElement('span');
                 newSpan.textContent = newText;
                 if (task.completed) newSpan.classList.add('completed');
                 input.replaceWith(newSpan);
-                updateStatistics();
+                await updateStatistics();
             } else {
                 const newSpan = document.createElement('span');
                 newSpan.textContent = task.title;
@@ -114,13 +120,13 @@ taskList.addEventListener('click', function(e) {
 });
 
 // Add Task
-addTaskBtn.addEventListener('click', function() {
+addTaskBtn.addEventListener('click', async function() {
     const title = taskInput.value.trim();
-    const task = addTask(title);
+    const task = await addTask(title);
     if (task) {
         taskInput.value = '';
         renderTasks();
-        updateStatistics();
+        await updateStatistics();
     }
 });
 
@@ -132,36 +138,33 @@ taskInput.addEventListener('keypress', function(e) {
 });
 
 // Filter Buttons
-allBtn.addEventListener('click', function() {
-    const tasks = filterTasks('all');
-    renderTasks(tasks);
+allBtn.addEventListener('click', async function() {
+    const tasks = await filterTasks('all');
+    await renderTasks(tasks);
 });
 
-completedBtn.addEventListener('click', function() {
-    const tasks = filterTasks('completed');
-    renderTasks(tasks);
+completedBtn.addEventListener('click', async function() {
+    const tasks = await filterTasks('completed');
+    await renderTasks(tasks);
 });
 
-pendingBtn.addEventListener('click', function() {
-    const tasks = filterTasks('pending');
-    renderTasks(tasks);
+pendingBtn.addEventListener('click', async function() {
+    const tasks = await filterTasks('pending');
+    await renderTasks(tasks);
 });
 
 // Search
-searchInput.addEventListener('keyup', function() {
+searchInput.addEventListener('keyup', async function() {
     const query = searchInput.value;
-    const results = searchTasks(query);
-    renderTasks(results);
+    const results = await searchTasks(query);
+    await renderTasks(results);
 });
 
-// Initialize App
-function initApp() {
-    renderTasks();
-    updateStatistics();
+async function initApp() {
+    await renderTasks();
+    await updateStatistics();
 }
 
-
 initApp();
-
 
 export { renderTasks, initApp };

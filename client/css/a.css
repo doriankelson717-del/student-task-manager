@@ -1,0 +1,273 @@
+/* Import a classic, elegant yet playful font matching the vintage café aesthetic */
+@import url('https://googleapis.com');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+    /* Rich, dark espresso brown background with subtle coffee shop checkered tile texture */
+    font-family: 'Comfortaa', Arial, Helvetica, sans-serif;
+    background-color: #2b1810; 
+    background-image: linear-gradient(45deg, #361f15 25%, transparent 25%), 
+                      linear-gradient(-45deg, #361f15 25%, transparent 25%), 
+                      linear-gradient(45deg, transparent 75%, #361f15 75%), 
+                      linear-gradient(-45deg, transparent 75%, #361f15 75%);
+    background-size: 40px 40px;
+    background-position: 0 0, 0 20px, 20px -20px, -20px 0;
+    color: #f5ebe6; /* Creamy milk text color */
+}
+
+header {
+    /* Deep mahogany wood tone */
+    background: #1f0f08;
+    color: #ffd54f; /* Golden bell/star accent color */
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 5px solid #d7ccc8; /* Soft cream marble border */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+#logout-btn {
+    /* Elegant brass and dark wood style button */
+    background: #3e2723;
+    color: #ffcc80;
+    border: 2px solid #ffcc80;
+    padding: 10px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 3px 0 #1f0f08;
+    transition: all 0.1s ease;
+}
+
+#logout-btn:hover {
+    background: #ffcc80;
+    color: #3e2723;
+    transform: translateY(1px);
+    box-shadow: 0 2px 0 #1f0f08;
+}
+
+main {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 20px;
+}
+
+.welcome {
+    margin-bottom: 30px;
+    background: #4e342e; /* Roasted coffee bean color */
+    padding: 25px;
+    border-radius: 20px;
+    border: 2px solid #8d6e63;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.3), 0 5px 10px rgba(0,0,0,0.4);
+}
+
+.welcome h2 {
+    margin-bottom: 10px;
+    font-size: 2rem;
+    color: #ffb74d; /* Warm amber glow */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* Made responsive: items auto-wrap or stack cleanly */
+.add-task {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+#task-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 14px;
+    border: 2px solid #8d6e63;
+    border-radius: 14px;
+    font-size: 16px;
+    font-family: inherit;
+    background: #f5ebe6; /* Creamy latte color */
+    color: #3e2723; /* Dark chocolate text */
+}
+
+#task-input:focus {
+    outline: none;
+    border-color: #ffb74d;
+    box-shadow: 0 0 8px rgba(255, 183, 77, 0.5);
+}
+
+#add-task-btn {
+    padding: 14px 22px;
+    background: #8d6e63; /* Warm cinnamon color */
+    color: #fff;
+    border: 2px solid #ffcc80;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: inherit;
+    box-shadow: 0 4px 0 #4e342e;
+    transition: all 0.1s ease;
+}
+
+#add-task-btn:hover {
+    background: #a1887f;
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #4e342e;
+}
+
+#total-tasks, #completed-tasks, #pending-tasks {
+    color: #1f0f08;
+    background: #ffcc80; /* Creamy custard badge */
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+#completed-tasks {
+    background: #a5d6a7; /* Soft mint green tea */
+}
+
+#pending-tasks {
+    background: #ef9a9a; /* Soft raspberry check */
+}
+
+.update-input {
+    padding: 8px;
+    border: 2px solid #8d6e63;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    background: #f5ebe6;
+}
+
+.tasks h3 {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    color: #ffb74d;
+}
+
+#tasks h3 {
+    margin-bottom: 20px;
+}
+
+#search-bar {
+    flex: 1;
+    min-width: 150px;
+    padding: 14px;
+    border: 2px solid #8d6e63;
+    border-radius: 14px;
+    font-size: 16px;
+    font-family: inherit;
+    background: #f5ebe6;
+    color: #3e2723;
+}
+
+#all-btn, #completed-btn, #pending-btn {
+    padding: 14px;
+    border: 2px solid #ffcc80;
+    background: #3e2723;
+    color: #ffcc80;
+    border-radius: 14px;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #1f0f08;
+}
+
+#all-btn:hover, #completed-btn:hover, #pending-btn:hover {
+    background: #4e342e;
+    color: #fff;
+}
+
+.edit-input {
+    padding: 8px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 2px solid #8d6e63;
+    font-family: inherit;
+    background: #f5ebe6;
+}
+
+#task-list {
+    list-style: none;
+    max-height: 400px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 10px 5px;
+    margin: 0;
+}
+
+/* Made responsive: auto-collapses columns on smaller screens */
+.sections {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+}
+
+/* Custom café style scrollbar */
+#task-list::-webkit-scrollbar {
+    width: 10px;
+}
+
+#task-list::-webkit-scrollbar-track {
+    background: #3e2723;
+    border-radius: 10px;
+}
+
+#task-list::-webkit-scrollbar-thumb {
+    background: #ffcc80;
+    border-radius: 10px;
+    border: 2px solid #3e2723;
+}
+
+#task-list li {
+    background: #4e342e; /* Soft velvet booth brown */
+    padding: 18px;
+    margin-bottom: 16px;
+    border-radius: 16px;
+    border: 2px solid #5d4037;
+    border-left: 8px solid #ffb74d; /* Golden Brewster accent stripe */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.completed {
+    text-decoration: line-through;
+    color: #8d6e63;
+    opacity: 0.5;
+}
+
+/* --- RESPONSIVENESS MEDIA QUERIES --- */
+
+/* For Tablets and smaller landscape devices */
+@media (max-width: 900px) {
+    .sections {
+        grid-template-columns: 1fr; /* Switch grid to stacked layout */
+        gap: 30px;
+    }
+}
+
+/* For Mobile Phones */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column; /* Vertical alignment for narrow header */
+        gap: 12px;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .add-task {
+        flex-direction: column; /* Stack input bar components */
+    }
+
+    #add-task-btn, #all-btn, #completed-btn, #pending-btn {
+        width: 100%; /* Stretch buttons to finger friendly size */
+    }
+}

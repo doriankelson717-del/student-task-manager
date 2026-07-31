@@ -1,4 +1,5 @@
 const form = document.querySelector("form");
+const errorMessage = document.querySelector(".error-message")
 
 form.addEventListener("submit", function (event) {
   event.preventDefault();
@@ -7,12 +8,19 @@ form.addEventListener("submit", function (event) {
   const password = document.querySelector('input[type="password"]');
 
   if (email.value === "" || password.value === "") {
-    alert("Please fill in all fields.");
-    return;
+    errorMessage.textContent = "Please fill in all fields.";
+
+    setTimeout(() => {
+      errorMessage.textContent = "";
+    },3000);
+    
   } else if (password.value.length < 8) {
-    alert("Password must be at least 8 characters long.");
+    errorMessage.textContent = "Password must be at least 8 characters long.";
+
+    setTimeout(() => {
+      errorMessage.textContent = "";
+    },3000);
   } else {
-    alert("Login successful!");
     window.location.href = "../pages/dashboard.html";
   }
   

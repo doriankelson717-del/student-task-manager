@@ -1,27 +1,35 @@
-const tasks = require("../data/tasks");
+const connection = require("../config/db");
+
 function getTasks(req, res) {
-  res.json(tasks);
+  connection.query("SELECT * FROM tasks",(err, result) => {
+    if (err) {
+      return res.status(500).json({
+        message: "Database error"
+      });
+    }
+
+    res.json(result)
+  });
 }
 
 function createTask(req, res) {
   const { title, dueDate, completed } = req.body;
 
-  if (!title) {
-    return res.status(400).json({
-      message: "Title is required",
-    });
-  }
+  connection.query("INSERT INTO tasks (title, dueDate, completed) VALUES (?, ?, ?)",
+    [title, dueDate, completed], 
+    (err, result) => {
+      if (err) {
+        return res.status(500).json({
+          message: "Database error"
+        });
+      }
 
-  const newTask = {
-    id: Date.now(),
-    title,
-    dueDate,
-    completed,
-  };
-
-  tasks.push(newTask);
-
-  res.status(201).json(newTask);
+      res.status(201).json({
+        message: "Task created successfully",
+        id: result.insertId
+      });
+    }
+  );
 }
 
 function getTaskById() {
@@ -41,41 +49,59 @@ function getTaskById() {
 function updateTask(req, res) {
   const { id } = req.params;
   const { title, dueDate, completed } = req.body;
-  const task = tasks.find((task) => {
-    return task.id === Number(id);
-  });
 
-  if (!task) {
-    return res.status(404).json({
-      message: "Task not found",
-    });
-  }
+  connection.query(
+    "UPDATE tasks SET title = ?, dueDate = ?, completed = ? WHERE id = ?",
+    [title, dueDate, completed, id],
+    (err, result) => {
+      if (err) {
+        return res.status(500).json({
+          message: "Database error"
+        });
+      }
 
-  task.title = title
-  task.dueDate = dueDate
-  task.completed = completed
-  
-  res.status(200).json(task);
+      if(result.affectedRows === 0) {
+        return res.status(404).json({
+          message: "Tasks not found"
+        });
+      }
+
+      res.status(200).json({
+        message: "Task updated successfully",
+        task: {
+          id,
+          title,
+          dueDate,
+          completed
+        }
+      });
+    }
+  );
 }
 
 function deleteTask(req, res) {
   const {id} = req.params;
 
-  const index = tasks.findIndex((task) => {
-    return task.id === Number(id);
-  });
+  connection.query("DELETE FROM tasks WHERE id = ?",
+    [id],
+    (err, result) => {
+      if (err) {
+        return res.status(500).json({
+          message: "Database error"
+        });
+      }
 
-  if (index === -1) {
-    return res.status(404).json({
-      message: "Task not found",
-    });
-  }
+      if (result.affectedRows === 0) {
+        return res.status(404).json({
+          message: "Task deleted successfully"
+        });
+      }
 
-  tasks.splice(index, 1);
-
-  res.status(200).json({
-    message: "Task deleted successfully"
-  })
+      res.status(200).json({
+        message: "Task deleted successfully"
+      });
+    }
+  );
 }
 
 module.exports = {
