@@ -32,7 +32,7 @@ function createTask(req, res) {
   );
 }
 
-function getTaskById() {
+function getTaskById(req, res) {
   const { id } = req.params;
   const task = tasks.find((task) => {
     return task.id === Number(id);

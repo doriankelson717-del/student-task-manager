@@ -8,18 +8,30 @@
   </head>
   <body>
     <div class="login-card">
-      <h1>Welcome Back</h1>
+      <h1 id="formTitle">Welcome Back</h1>
 
-      <p>Sign in to manage your study tasks</p>
+      <p id="formSubtitle">Sign in to manage your study tasks</p>
 
       <form>
-        <input type="email" placeholder="Email address"/>
-        <input type="password" placeholder="password"/>
+        <input
+          type="text"
+          placeholder="Enter your name"
+          style="display: none"
+          id="username"
+        />
+        <input type="email" id="email" placeholder="Email address" />
 
-        <p class="error-message" style="color: red; font-size: 14px;"></p>
+        <input type="password" id="password" placeholder="password" />
 
-        <button type="submit">Login</button>
+        <p class="error-message" style="color: red; font-size: 14px"></p>
+
+        <button type="submit" id="submitBtn">Login</button>
+        <p id="toggleText">
+          Don't have an account?
+          <a href="#" id="toggleMode">Register</a>
+        </p>
         <a href="../index.html">Back</a>
+      </form>
     </div>
 
     <script src="../js/login.js"></script>
